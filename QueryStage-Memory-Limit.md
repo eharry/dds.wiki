@@ -1,4 +1,4 @@
-Although MongoDB limited the memory used for wiredTiger/rocksDB engine. It sometimes may still OOM, that's because MongoDB's QueryStage does not have the global memory limit. Let's take an example, one user can use at most 32MB RAM. However, if 100 queries run the sort in parallel, that should be 3.2GB. Until Mongo4.0, there is no global limit for this. We added a suite of parameters to limit query stage memory usage in total. 
+Although MongoDB limited the memory used for wiredTiger/rocksDB engine. It sometimes may still OOM, that's because MongoDB's QueryStage does not have the global memory limit. Let's take an example, one user can use at most  [32MB](https://docs.mongodb.com/manual/reference/limits/#Sort-Operations) RAM for sort. However, if 100 queries run the sort in parallel, that should be 3.2GB. Until Mongo4.0, there is no global limit for this. We added a suite of parameters to limit query stage memory usage in total. 
 
 There are three params that can be set at startup or runtime to control queryStage's total memory.
 ### internalQueryStageMemUsageSwitch
