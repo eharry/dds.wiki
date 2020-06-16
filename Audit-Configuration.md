@@ -15,7 +15,7 @@ auditLog: {
 		'admin':'test4',
 		'auth':'test4',
 		'all':'test5'},
-	path: /opt/mongodb/log/audit_mongod.log
+	path: /mongodb/log/audit.log
 }
 ```
 
