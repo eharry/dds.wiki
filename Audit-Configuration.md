@@ -55,7 +55,7 @@ If you wants audit all operation on some database/collection, you can configure 
 
 For the operations which user not willing to audit, the corresponding field in nsFilter can be absent.
 
-# **Dynamically change Audit configuration** 
+# **Change Audit configuration Dynamically ** 
 
 Audit configurations are also supported to be configured Dynamically through the reload command. the example as follows:
 
