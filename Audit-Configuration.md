@@ -19,7 +19,7 @@ auditLog: {
 }
 ```
 
-##### **opFilter** 
+##### opFilter 
 
 The value of opFilter can only select from follows:
 
@@ -27,19 +27,19 @@ The value of opFilter can only select from follows:
  {"all", "auth", "insert", "update", "delete", "command", "query", "off"}
 ```
 
-When it configured as "all", server will audit all kinds of operation on all database and collections. 
+When it is configured as "all", server will audit all kinds of operation on all database and collections. 
 
-When opFilter filed configured as "off", the auditing rule will determined by nsFilter filed. 
+When opFilter field is configured as "off", the auditing rule will be determined by nsFilter filed. 
 
 When it is configured as one of {"auth", "insert", "update", "delete", "command", "query"}, the corresponding operation type which configured in nsFilter filed will not work any more, while other operation fields in nsFilter will still work properly, which means server will take the union of opFilter and nsFilter as final criteria.
 
 The opFilter value should be the only one when configured with "all" or "off", which means configuration like 'all,insert"，"query,off" is not allowed.
 
-##### **authSuccess** 
+##### authSuccess
 
-Some operations will check auth infomation again in mongodb. When authSuccess filed is configured as false, it indicates server will only audit the operation which auth check failed, and will audit operation with auth check both success or faild when authSuccess configured as true. The default value is true.
+Some operations will check auth infomation again in mongodb. When authSuccess field is configured as false, it indicates server will only audit the operation which auth check failed, and will audit operation with auth check both success or faild when authSuccess configured as true. The default value is true.
 
-##### **nsfilter**
+##### nsfilter
 
 nsfilter field support user audit operations with both database and collection dimension at the same time. And each database/collections can be audited with specific operation kind. 
 
@@ -55,7 +55,7 @@ If you wants audit all operation on some database/collection, you can configure 
 
 For the operations which user not willing to audit, the corresponding field in nsFilter can be absent.
 
-# **Change Audit configuration Dynamically ** 
+# Change Audit configuration Dynamically  
 
 Audit configurations are also supported to be configured Dynamically through the reload command. the example as follows:
 
