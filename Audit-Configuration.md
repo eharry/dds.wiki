@@ -1,5 +1,3 @@
-# Audit Configuration
-
 As MongoDB Company does not release Auditing functionality in community version, almost all cloud providers have their own solutions for auditing.
 dds also provides s set of configurations for auditing. Generally, users can add lines below into mongodb's yaml configuration to enable auditing.
 
@@ -21,29 +19,29 @@ auditLog: {
 }
 ```
 
-**opFilter** 
+##### **opFilter** 
 
-the value of opFilter can only select from follows:
+The value of opFilter can only select from follows:
 
 ```
  {"all", "auth", "insert", "update", "delete", "command", "query", "off"}
 ```
 
-when it configured as "all", server will audit all kinds of operation on all database and collections. 
+When it configured as "all", server will audit all kinds of operation on all database and collections. 
 
-when opFilter filed configured as "off", the auditing rule will determined by nsFilter filed. 
+When opFilter filed configured as "off", the auditing rule will determined by nsFilter filed. 
 
-when it is configured as one of {"auth", "insert", "update", "delete", "command", "query"}, the corresponding operation type which configured in nsFilter filed will not work any more, while other operation fields in nsFilter will still work properly, which means server will take the union of opFilter and nsFilter as final criteria.
+When it is configured as one of {"auth", "insert", "update", "delete", "command", "query"}, the corresponding operation type which configured in nsFilter filed will not work any more, while other operation fields in nsFilter will still work properly, which means server will take the union of opFilter and nsFilter as final criteria.
 
 The opFilter value should be the only one when configured with "all" or "off", which means configuration like 'all,insert"，"query,off" is not allowed.
 
-**authSuccess** 
+##### **authSuccess** 
 
 Some operations will check auth infomation again in mongodb. When authSuccess filed is configured as false, it indicates server will only audit the operation which auth check failed, and will audit operation with auth check both success or faild when authSuccess configured as true. The default value is true.
 
-**nsfilter:**
+##### **nsfilter**
 
-nsfilter support user audit operations with both database and collection dimension at the same time. And each database/collections can be audited with specific operation kind. 
+nsfilter field support user audit operations with both database and collection dimension at the same time. And each database/collections can be audited with specific operation kind. 
 
 User should config databases/collections which need audit with full namespace in nsFilter. In the example above, the server will audit insert operations on collection named "testDB.testColl1", and will audit delete operations on whole database named "testDB".
 
@@ -53,7 +51,7 @@ collections configured with "admin" filed in nsfilter will audit operation as bl
 CreateUser，DropUser，DropAllUsersFromDatabase，UpdateUser，GrantRolesToUser，RevokeRolesFromUser，CreateRole，UpdateRole，DropRole，DropAllRolesFromDatabase，GrantRolesToRole，RevokeRolesFromRole，GrantPrivilegesToRole，RevokePrivilegesFromRole，ReplSetReconfig，ApplicationMessage，Shutdown，CreateIndex，DropIndex，CreateCollection，CreateDatabase，DropCollection，DropDatabase，RenameCollection，EnableSharding，AddShard，RemoveShard，ShardCollection
 ```
 
- if you wants audit all operation on some database/collection, you can configure the "all" filed with its namespace.
+If you wants audit all operation on some database/collection, you can configure the "all" filed with its namespace.
 
 For the operations which user not willing to audit, the corresponding field in nsFilter can be absent.
 
