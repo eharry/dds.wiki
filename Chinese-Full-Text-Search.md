@@ -24,5 +24,12 @@ WriteResult({ "nInserted" : 1 })
 { "_id" : ObjectId("5ef5705f520ee86cb3cd7527"), "content" : "南京市长江大桥" }
 
 ```
+## Configuration
+add lines below to your mongod's yaml file, download the dict files from [jieba dict](https://github.com/yanyiwu/cppjieba/tree/master/dict) and put the files in fts.dictDir. without these files, chinese fts is not enabled.
+
+```
+fts:
+  dictDir: /path/to/jieba/dict
+```
 ## Notice
 Mongodb's fts framework does a synchronous write with all the splitted terms when users does an insert. Which means the insert speed will downgrade heavily with long documents to index. You may handoff all the service backend work(i.e, message queue, database, search engine) to mongodb for convenient. But it's better to find and use the proper tool for proper tasks, especially when the workload scales.
