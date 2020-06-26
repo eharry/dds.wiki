@@ -7,19 +7,10 @@ dds has some builtin users and roles. Builtin users and roles have higher privil
 
 These role names are ended with *user* rather than *role*, which is legacy.
 
-### Differences between these three Builtin Roles
-TODO(gaoqiang)
-
 ## Builtin Users
 + admin@admin
 + monitor@admin
 + readonlyuser@admin
-
-### Differences between these three Builtin Users
-TODO(gaoqiang)
-
-### Relations of Builtin Users and Builtin Roles
-TODO(gaoqiang)
 
 ## In addition
 `Builtin Users and Roles` is a necessary functionality to mongodb cloud hosters. However, not everyone has the demands to declare builtin users and roles.
