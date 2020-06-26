@@ -5,7 +5,7 @@ dds intergrated [cppJieba](https://github.com/yanyiwu/cppjieba) for chinese toke
 When a sentence is queried in fts module, the sentence will also be splitted into terms, for each query term, an IndexScan Stage shall be invoked to find the most matchable documents which already exists in the database. Several [NLP-related algorithm](https://github.com/hwCloudDBSDDS/dds/blob/488d24ec8050db20b5e29240fb28ca89f3a9410e/src/mongo/db/fts/fts_spec.cpp#L192) will be invoked to evaluate the similarity of the query and the matched document.
 
 ## How to Use
-Please refer to mongodb's fts manuals for details, all the operands mongodb supports for fts are supported in our `chinese` fts implementaion.
+Please refer to [mongodb's fts manuals](https://docs.mongodb.com/manual/core/index-text/) for details, all the operands mongodb supports for fts are supported in our `chinese` fts implementaion.
 ```
 > db.quotes1.createIndex(    { content : "text" },    { default_language: "chinese" } )
 {
