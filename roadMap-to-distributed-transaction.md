@@ -1,0 +1,1 @@
+essential details of supporting distributed transaction step by step.
